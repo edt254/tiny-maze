@@ -6,8 +6,7 @@ for row in range(int(n.pop(0))):
     line = int(n.pop(0))
     file = int(n.pop(0))
     argv = '#' * (file + 1) + '#'.join(n.pop(0) for row in range(line)) + '#' * (file + 1)
-    dist = {argv.find('S'): 0}
-    rows = list(dist)
+    dist = {argv.find('S'): 0}; rows = [*dist]
     for node in rows:
         for nxt in (node + 1, node + file + 1, node - 1, node - file - 1):
             if argv[nxt] > '#' and nxt not in dist:
