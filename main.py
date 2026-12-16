@@ -1,9 +1,15 @@
-import os
-os.chdir(os.environ.get('MAKEFUN_INPUT_DIR','/input'));e=os.listdir()[0]
-d=iter(open(e).read().split());a=''
-for x in range(int(next(d))):
- r,c=int(next(d)),int(next(d));w=c+1;g='#'*w+'\n'.join(next(d)for x in range(r))+'#'*w;s={g.find('S')};v=s;t=g.find('E');n=0
- while t not in s and s:
-  s={p+o for p in s for o in(1,-1,w,-w)if g[p+o]>'#'}-v;v|=s;n+=1
- a+=str(n*(t in v)or-1)+'\n'
-os.chdir(os.environ.get('MAKEFUN_OUTPUT_DIR','/output'));open(e[:-2]+'out','w').write(a)
+import glob
+d, = glob.glob('/input/*')
+s = open(d.replace('in', 'out'), 'w')
+n = open(d).read().split()
+for row in range(int(n.pop(0))):
+    line = int(n.pop(0))
+    file = int(n.pop(0))
+    argv = '#' * (file + 1) + '#'.join(n.pop(0) for row in range(line)) + '#' * (file + 1)
+    dist = {argv.find('S'): 0}
+    rows = list(dist)
+    for node in rows:
+        for nxt in (node + 1, node + file + 1, node - 1, node - file - 1):
+            if argv[nxt] > '#' and nxt not in dist:
+                dist[nxt] = dist[node] + 1; rows.append(nxt)
+    print(dist.get(argv.find('E'), -1), file=s)
